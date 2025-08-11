@@ -1,0 +1,8 @@
+Invert Colours: 
+javascript:(function(){if(window.invertToggle){document.documentElement.style.filter='';window.invertToggle=false}else{document.documentElement.style.filter='invert(1) hue-rotate(180deg)';window.invertToggle=true}})();
+
+Invert Case:
+javascript:(()=>{let s=window.getSelection().toString();if(s)document.execCommand('insertText',false,[...s].map(c=>c==c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join(%27%27));})()
+
+Text Vanish:
+javascript:(function(){var s=document.getElementById('textToggle');if(s){s.remove();document.querySelectorAll('*').forEach(e=>e.style.color='');}else{s=document.createElement('style');s.id='textToggle';s.textContent='*{color:transparent!important}';document.head.appendChild(s);}})();
